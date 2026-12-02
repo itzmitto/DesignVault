@@ -1,11 +1,12 @@
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
-import type { ReactNode } from 'react'
+import type { KeyboardEventHandler, ReactNode } from 'react'
 
-export function Modal({ title, eyebrow, onClose, className, children }: {
+export function Modal({ title, eyebrow, onClose, onKeyDown, className, children }: {
   title: string
   eyebrow?: string
   onClose: () => void
+  onKeyDown?: KeyboardEventHandler<HTMLDialogElement>
   className: string
   children: ReactNode
 }) {
@@ -32,6 +33,20 @@ export function Modal({ title, eyebrow, onClose, className, children }: {
       className={className}
       onCancel={(event) => { event.preventDefault(); onClose() }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.key !== 'Tab' || event.defaultPrevented) return
+        const controls = [...event.currentTarget.querySelectorAll<HTMLElement>(
+          'button, a[href], input, select, textarea, summary, [tabindex]',
+        )].filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length > 0)
+        const first = controls[0]
+        const last = controls.at(-1)
+        if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+          event.preventDefault()
+          const target = event.shiftKey ? last : first
+          target?.focus()
+        }
+      }}
     >
       <div className="modal-frame">
         <header className="modal-heading">

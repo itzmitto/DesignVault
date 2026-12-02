@@ -176,3 +176,26 @@
   .bookmark-button, .categories button, .sort-control select { min-height: 2.75rem; }
   .bookmark-button { min-width: 2.75rem; }
 }
+
+.project-card { position: relative; }
+.project-card-link { display: block; min-width: 0; border-radius: var(--preview-radius); }
+.project-card-link:hover h3 { color: var(--color-accent); }
+.project-card .bookmark-button { z-index: 3; }
+.project-card .card-content { padding: .8rem 0 0; gap: .3rem; }
+.project-card .project-description { margin: 0; font-size: .875rem; line-height: 1.45; }
+.card-preview[data-layered="true"] { isolation: isolate; display: grid; place-items: center; }
+.card-preview[data-layered="true"] .project-shot {
+  position: absolute;
+  width: 82%;
+  height: auto;
+  aspect-ratio: 1.6;
+  border: 1px solid #111c2c22;
+  border-radius: .6rem;
+  box-shadow: 0 8px 20px #111a2b23;
+  object-fit: cover;
+  transition: transform .24s var(--ease-out);
+}
+.card-preview[data-layered="true"] .project-shot-back:first-child { transform: translate(-6%,-15%) rotate(-5deg) scale(.83); }
+.card-preview[data-layered="true"] .project-shot-back:nth-child(2) { transform: translate(6%,-8%) rotate(5deg) scale(.88); }
+.card-preview[data-layered="true"] .project-shot-front { z-index: 1; transform: translateY(11%); }
+.project-card-link:hover .card-preview[data-layered="true"] .project-shot-front { transform: translateY(8%); }

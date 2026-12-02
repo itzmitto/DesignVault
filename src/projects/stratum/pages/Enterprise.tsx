@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Fingerprint, Headphones, KeyRound, ListChecks, LockKeyhole, Network, ShieldCheck, UsersRound } from 'lucide-react'
+import { Fingerprint, Headphones, ListChecks, LockKeyhole, Network, ShieldCheck, UsersRound } from 'lucide-react'
 import { ActionLink, Badge, Field } from '../components/Controls'
 import { InfrastructureDiagram, RegionDiagram, RoutingDiagram } from '../components/Diagrams'
 import { stratumPath as base } from '../components/Brand'

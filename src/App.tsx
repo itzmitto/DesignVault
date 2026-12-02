@@ -3,10 +3,9 @@ import { ProjectGallery } from "./components/gallery/ProjectGallery";
 import type { Sort } from "./components/gallery/ProjectGallery";
 import { Hero } from "./components/home/Hero";
 import { Footer, Header } from "./components/layout/SiteChrome";
-import type { Theme } from "./components/layout/SiteChrome";
 import { publishedProjects, topics } from "./data/projects";
 import type { Category, PublishedProject } from "./data/projects";
-import { useStoredState } from "./hooks/useStoredState";
+import { useSavedProjects, useVaultTheme } from "./hooks/useVaultSettings";
 import "./styles/home.css";
 import "./styles/announcement.css";
 import "./styles/gallery.css";
@@ -27,26 +26,13 @@ function App() {
   const [category, setCategory] = useState<Category>("All Projects");
   const [sort, setSort] = useState<Sort>("number");
   const [view, setView] = useState(window.location.hash);
-  const [saved, setSaved] = useStoredState<string[]>(
-    "designvault:saved",
-    [],
-    (value): value is string[] =>
-      Array.isArray(value) && value.every((item) => typeof item === "string"),
-  );
-  const [theme, setTheme] = useStoredState<Theme>(
-    "designvault:theme",
-    "light",
-    (value): value is Theme => value === "light" || value === "dark",
-  );
+  const { saved, toggleBookmark } = useSavedProjects()
+  const { theme, toggleTheme } = useVaultTheme()
   const searchRef = useRef<HTMLInputElement>(null);
   const savedOnly = view === "#saved";
   const topic = Object.hasOwn(topics, view)
     ? topics[view as keyof typeof topics]
     : undefined;
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   useEffect(() => {
     const focusHashView = () => {
@@ -136,18 +122,12 @@ function App() {
           showReservedSlots={
             !savedOnly && !topic && category === "All Projects" && !query.trim()
           }
-          onBookmark={(id) =>
-            setSaved((current) =>
-              current.includes(id)
-                ? current.filter((item) => item !== id)
-                : [...current, id],
-            )
-          }
+          onBookmark={toggleBookmark}
         />
       </main>
       <Footer
         theme={theme}
-        onThemeChange={() => setTheme(theme === "light" ? "dark" : "light")}
+        onThemeChange={toggleTheme}
       />
     </div>
   );

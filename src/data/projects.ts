@@ -1,4 +1,5 @@
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import { stratumProject } from "./collections/stratum";
 
 export const categories = [
   "All Projects",
@@ -26,18 +27,18 @@ type Project = {
   category: Exclude<Category, "All Projects">;
   discipline: string;
   description: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ size?: number }>;
   topics?: readonly Topic[];
 } & (
   | { status: "Upcoming" }
-  | { status: "Published"; preview: { src: string; alt: string } }
+  | { status: "Published"; preview: { src: string; alt: string; layers?: readonly string[] } }
 );
 
 export type PublishedProject = Extract<Project, { status: "Published" }>;
 
 export const plannedProjects = 20;
 
-export const projects: readonly Project[] = [];
+export const projects: readonly Project[] = [stratumProject];
 
 export const publishedProjects = projects.filter(
   (project) => project.status === "Published",

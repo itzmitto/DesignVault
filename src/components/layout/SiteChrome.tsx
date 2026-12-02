@@ -14,16 +14,16 @@ const navigation = [
   { label: 'Saved', href: '#saved' },
 ]
 
-function Wordmark() {
+function Wordmark({ homePrefix = "" }: { homePrefix?: string }) {
   return (
-    <a className="wordmark" href="#top">
+    <a className="wordmark" href={homePrefix + "#top"}>
       <img src="/favicon.svg" width="30" height="30" alt="" />
       <span>Designvault<span className="brand-period">.</span></span>
     </a>
   )
 }
 
-export function Header({ view, savedCount }: { view: string; savedCount: number }) {
+export function Header({ view, savedCount, homePrefix = "" }: { view: string; savedCount: number; homePrefix?: string }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const nav = useRef<HTMLElement>(null)
@@ -40,10 +40,10 @@ export function Header({ view, savedCount }: { view: string; savedCount: number 
       }
     }}>
       <div className="shell header-layout">
-        <Wordmark />
+        <Wordmark homePrefix={homePrefix} />
         <nav ref={nav} id="primary-nav" aria-label="Primary" className="primary-nav" data-open={menuOpen}>
           {navigation.map(({ href, label }) => (
-            <a key={href} href={href} onClick={() => {
+            <a key={href} href={homePrefix + href} onClick={() => {
                 if (menuOpen && window.location.hash === href) menuButton.current?.focus()
                 setMenuOpen(false)
               }}
@@ -67,24 +67,24 @@ export function Header({ view, savedCount }: { view: string; savedCount: number 
   )
 }
 
-export function Footer({ theme, onThemeChange }: { theme: Theme; onThemeChange: () => void }) {
+export function Footer({ theme, onThemeChange, homePrefix = "" }: { theme: Theme; onThemeChange: () => void; homePrefix?: string }) {
   return (
     <footer className="site-footer" id="about" tabIndex={-1}>
       <div className="shell">
         <div className="footer-main">
           <div className="footer-brand">
-            <Wordmark />
+            <Wordmark homePrefix={homePrefix} />
             <p>A personal collection of original websites and an ongoing exploration of design and frontend engineering.</p>
           </div>
           <div className="footer-links">
             <h2>Explore</h2>
-            <a href="#explore">All projects</a>
-            <a href="#categories">Categories</a>
+            <a href={homePrefix + "#explore"}>All projects</a>
+            <a href={homePrefix + "#categories"}>Categories</a>
           </div>
           <div className="footer-links">
             <h2>Collection</h2>
-            <a href="#collections">The collection</a>
-            <a href="#saved">Saved projects</a>
+            <a href={homePrefix + "#collections"}>The collection</a>
+            <a href={homePrefix + "#saved"}>Saved projects</a>
           </div>
           <div className="footer-links">
             <h2>Elsewhere</h2>
