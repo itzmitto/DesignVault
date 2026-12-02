@@ -147,6 +147,10 @@
   .project-card:hover { box-shadow: var(--shadow-input); }
 }
 
+@media (max-width: 36rem) {
+  .categories button { padding-inline: .8rem; }
+}
+
 @media (pointer: coarse) {
   .bookmark-button, .categories button, .sort-control select { min-height: 2.75rem; }
   .bookmark-button { min-width: 2.75rem; }

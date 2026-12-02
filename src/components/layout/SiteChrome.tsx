@@ -89,10 +89,10 @@ export function Footer({ theme, onThemeChange }: { theme: Theme; onThemeChange: 
           <div className="footer-links">
             <h2>Elsewhere</h2>
             <a href={githubUrl}>GitHub</a>
-          <button type="button" className="icon-button theme-button" onClick={onThemeChange}
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}>
-            {theme === 'light' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
-          </button>
+            <button type="button" className="icon-button theme-button" onClick={onThemeChange}
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}>
+              {theme === 'light' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+            </button>
           </div>
         </div>
         <div className="footer-bottom">

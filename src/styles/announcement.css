@@ -125,11 +125,11 @@
   80%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
-@media (max-width: 24rem) {
-  .announcement { flex-wrap: wrap; column-gap: .35rem; row-gap: .25rem; font-size: .75rem; }
+@media (max-width: 36rem) {
+  .announcement { gap: .3125rem; padding-inline: .45rem; font-size: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .announcement::before, .announcement span::before, .announcement-dot::after { animation: none; }
+  .announcement::before, .announcement-edge::before, .announcement-light::before, .announcement-dot::after { animation: none; }
   .announcement:hover { transform: none; }
 }
