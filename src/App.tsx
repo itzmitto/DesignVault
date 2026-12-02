@@ -4,15 +4,15 @@ import type { Sort } from './components/gallery/ProjectGallery'
 import { Hero } from './components/home/Hero'
 import { Footer, Header } from './components/layout/SiteChrome'
 import type { Theme } from './components/layout/SiteChrome'
-import { projects } from './data/projects'
-import type { Category } from './data/projects'
+import { publishedProjects, topics } from './data/projects'
+import type { Category, PublishedProject } from './data/projects'
 import { useStoredState } from './hooks/useStoredState'
 import './styles/home.css'
+import './styles/announcement.css'
 import './styles/gallery.css'
-import './styles/posters.css'
 
-const filters = (project: (typeof projects)[number]) =>
-  [project.name, project.discipline, project.category, project.description, project.status, String(project.number).padStart(2, '0')].join(' ').toLowerCase()
+const searchableText = (project: PublishedProject) =>
+  [project.name, project.discipline, project.category, project.description, ...(project.topics ?? [])].join(' ').toLowerCase()
 
 function App() {
   const [query, setQuery] = useState('')
@@ -25,21 +25,28 @@ function App() {
     (value): value is Theme => value === 'light' || value === 'dark')
   const searchRef = useRef<HTMLInputElement>(null)
   const savedOnly = view === '#saved'
-  const hasFilters = category !== 'All Projects' || query.trim() !== ''
+  const topic = Object.hasOwn(topics, view) ? topics[view as keyof typeof topics] : undefined
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
   useEffect(() => {
+    const focusHashView = () => {
+      const hash = window.location.hash
+      if (hash === '#saved' || Object.hasOwn(topics, hash)) {
+        document.getElementById('explore')?.focus()
+      }
+    }
+
     const updateView = () => {
       const hash = window.location.hash
       setView(hash)
-      if (hash === '#saved' || hash === '#explore') {
+      if (hash === '#saved' || hash === '#explore' || hash === '#collections' || Object.hasOwn(topics, hash)) {
         setQuery('')
         setCategory('All Projects')
       }
-      if (hash === '#saved') document.getElementById('explore')?.focus()
+      focusHashView()
     }
 
     const onShortcut = (event: KeyboardEvent) => {
@@ -49,7 +56,7 @@ function App() {
         searchRef.current?.select()
       }
     }
-    if (window.location.hash === '#saved') document.getElementById('explore')?.focus()
+    focusHashView()
     window.addEventListener('hashchange', updateView)
     window.addEventListener('keydown', onShortcut)
     return () => {
@@ -59,29 +66,32 @@ function App() {
   }, [])
 
   const terms = query.toLowerCase().trim().split(/\s+/)
-  const matchingProjects = projects.filter((project) =>
-    (!savedOnly || saved.includes(project.id)) &&
-    (category === 'All Projects' || project.category === category) &&
-    terms.every((term) => filters(project).includes(term)),
-  )
-  if (sort === 'name') matchingProjects.sort((a, b) => a.name.localeCompare(b.name))
-  if (sort === 'reverse') matchingProjects.reverse()
+  const matchingProjects = publishedProjects.filter((project) => {
+    if (savedOnly && !saved.includes(project.id)) return false
+    if (topic && !project.topics?.includes(topic)) return false
+    if (category !== 'All Projects' && project.category !== category) return false
+    const text = searchableText(project)
+    return terms.every((term) => text.includes(term))
+  })
+  matchingProjects.sort((a, b) => {
+    if (sort === 'name') return a.name.localeCompare(b.name)
+    return sort === 'reverse' ? b.number - a.number : a.number - b.number
+  })
 
   return (
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header theme={theme} onThemeChange={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        view={view} savedCount={projects.filter((project) => saved.includes(project.id)).length} />
+      <Header view={view} savedCount={publishedProjects.filter((project) => saved.includes(project.id)).length} />
       <main id="main" tabIndex={-1}>
-        <Hero query={query} onQueryChange={setQuery} searchRef={searchRef}
+        <Hero query={query} onQueryChange={setQuery} searchRef={searchRef} publishedCount={publishedProjects.length}
           shortcut={/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K'}
           onSearch={() => document.getElementById('explore')?.focus()} />
-        <ProjectGallery projects={matchingProjects} category={category} onCategoryChange={setCategory}
-          sort={sort} onSortChange={setSort} saved={saved} savedOnly={savedOnly} hasFilters={hasFilters}
-          onReset={() => { setQuery(''); setCategory('All Projects') }}
+        <ProjectGallery projects={matchingProjects} title={savedOnly ? 'Saved projects' : topic ?? 'The collection'}
+          category={category} onCategoryChange={setCategory}
+          sort={sort} onSortChange={setSort} saved={saved} savedOnly={savedOnly}
           onBookmark={(id) => setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])} />
       </main>
-      <Footer />
+      <Footer theme={theme} onThemeChange={() => setTheme(theme === 'light' ? 'dark' : 'light')} />
     </div>
   )
 }

@@ -14,43 +14,28 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Plex Serif";
-  src: url("./assets/fonts/IBMPlexSerif-Regular-Latin1.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plex Serif";
-  src: url("./assets/fonts/IBMPlexSerif-Italic-Latin1.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
 @theme {
   --font-sans: "Plex Sans", system-ui, sans-serif;
-  --font-display: "Plex Serif", Georgia, serif;
   --font-mono: ui-monospace, Consolas, monospace;
-  --color-paper: #f8f7f3;
-  --color-surface: #fdfcf9;
-  --color-ink: #1c211f;
-  --color-muted: #565a58;
-  --color-line: #dedfd8;
-  --color-field-border: #8d9189;
-  --color-accent: #2847ca;
-  --color-accent-soft: #e9edff;
-  --color-quiet: #efefe9;
+  --color-paper: #f7f8fa;
+  --color-surface: #fff;
+  --color-ink: #171b22;
+  --color-muted: #505967;
+  --color-line: #e1e4e9;
+  --color-field-border: #777f8d;
+  --color-accent: #244fd2;
+  --color-accent-soft: #edf2ff;
+  --color-quiet: #edf0f4;
   --radius-control: .5rem;
   --radius-card: .8125rem;
 }
 
 :root {
-  --layout-width: 82rem;
+  --layout-width: 88rem;
+  --header-height: 5.5rem;
   --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
   --ease-out: cubic-bezier(.2, .75, .3, 1);
-  --shadow-input: 0 2px 3px #20292507, 0 7px 22px #20292508;
+  --shadow-input: 0 2px 4px #18283f08, 0 8px 22px #18283f0d;
   background: var(--color-paper);
   color: var(--color-ink);
   color-scheme: light;
@@ -59,19 +44,20 @@
 }
 
 :root[data-theme="dark"] {
-  --color-paper: #171a19;
-  --color-surface: #1f2321;
-  --color-ink: #f2f1e9;
-  --color-muted: #b6bdb7;
-  --color-line: #383d39;
-  --color-field-border: #737e75;
-  --color-accent: #a7b5ff;
-  --color-accent-soft: #293357;
-  --color-quiet: #292e2a;
+  --color-paper: #151921;
+  --color-surface: #1c222c;
+  --color-ink: #eef2fa;
+  --color-muted: #aeb9ca;
+  --color-line: #343d4c;
+  --color-field-border: #8995a8;
+  --color-accent: #b0c5ff;
+  --color-accent-soft: #253558;
+  --color-quiet: #242c38;
   color-scheme: dark;
 }
 
 body { min-width: 18rem; }
+#main { min-height: calc(100svh - var(--header-height)); }
 button, select { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 ::selection { color: var(--color-ink); background: var(--color-accent-soft); }
@@ -93,6 +79,14 @@ button, select { cursor: pointer; }
 }
 
 .skip-link:focus { transform: none; }
+
+@media (max-width: 56rem) {
+  :root { --header-height: 4rem; }
+}
+
+@media (max-width: 36rem) {
+  :root { --gutter: 1rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
