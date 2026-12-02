@@ -22,14 +22,14 @@
   letter-spacing: -.065em;
 }
 
-.collection-heading p { color: var(--color-muted); font-size: .9375rem; }
+.results-count { color: var(--color-muted); font-size: .875rem; }
 
 .gallery-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .75rem 1rem;
-  margin-top: 1.2rem;
+  margin-block: 1.15rem 1rem;
 }
 
 .categories { display: flex; flex-wrap: wrap; gap: .375rem; }
@@ -52,12 +52,6 @@
 .sort-control select { appearance: none; padding: .3rem 1.8rem .3rem 2rem; }
 .sort-control svg { position: absolute; top: 50%; left: .65rem; transform: translateY(-50%); pointer-events: none; }
 .sort-control svg:last-child { right: .6rem; left: auto; }
-
-.results-count {
-  margin-block: .9rem .65rem;
-  color: var(--color-muted);
-  font-size: .875rem;
-}
 
 .project-grid { gap: clamp(.95rem, 1.7vw, 1.5rem); }
 
@@ -180,14 +174,6 @@
 @media (max-width: 48rem) {
   .gallery-controls { flex-direction: column; align-items: stretch; gap: .65rem; }
   .sort-control { align-self: flex-end; }
-
-  .results-count {
-    display: flex;
-    min-height: 2.5rem;
-    align-items: center;
-    width: fit-content;
-    margin-top: -2.5rem;
-  }
 }
 
 @media (pointer: coarse) {

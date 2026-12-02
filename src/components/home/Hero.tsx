@@ -22,7 +22,7 @@ export function Hero({ query, onQueryChange, searchRef, shortcut, onSearch }: {
       }}>
         <label className="sr-only" htmlFor="project-search">Search projects</label>
         <Search size={20} aria-hidden="true" />
-        <input ref={searchRef} id="project-search" type="search" placeholder="Search projects, categories…"
+        <input ref={searchRef} id="project-search" type="search" placeholder="Search projects, categories…" aria-keyshortcuts="Control+K Meta+K"
           value={query} onChange={(event) => onQueryChange(event.target.value)} />
         {query && <button className="icon-button clear-search" aria-label="Clear search" type="button" onClick={() => {
           onQueryChange('')

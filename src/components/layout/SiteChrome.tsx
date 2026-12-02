@@ -1,5 +1,5 @@
 import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
@@ -30,6 +30,11 @@ export function Header({ theme, onThemeChange, view, savedCount }: {
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const nav = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (menuOpen) nav.current?.querySelector('a')?.focus()
+  }, [menuOpen])
 
   return (
     <header className="site-header" onKeyDown={(event) => {
@@ -40,7 +45,7 @@ export function Header({ theme, onThemeChange, view, savedCount }: {
     }}>
       <div className="shell header-layout">
         <Wordmark />
-        <nav id="primary-nav" aria-label="Primary" className="primary-nav" data-open={menuOpen}>
+        <nav ref={nav} id="primary-nav" aria-label="Primary" className="primary-nav" data-open={menuOpen}>
           {navigation.map(({ href, label }) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}
               aria-current={view === href || (view === '' && href === '#explore') ? 'location' : undefined}>

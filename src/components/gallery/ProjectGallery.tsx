@@ -1,4 +1,5 @@
 import { ArrowDownUp, Bookmark, ChevronDown, Search } from 'lucide-react'
+import { useRef } from 'react'
 import { categories } from '../../data/projects'
 import type { Category, Project } from '../../data/projects'
 import { ProjectCard } from './ProjectCard'
@@ -17,11 +18,13 @@ export function ProjectGallery({ projects, category, onCategoryChange, sort, onS
   onReset: () => void
   hasFilters: boolean
 }) {
+  const resultsCount = useRef<HTMLParagraphElement>(null)
+
   return (
     <section className="gallery shell" id="explore" aria-labelledby="gallery-title" tabIndex={-1}>
       <div className="collection-heading" id="collections" tabIndex={-1}>
         <h2 id="gallery-title">{savedOnly ? 'Saved projects' : 'The collection'}</h2>
-        <p>{savedOnly ? 'Your bookmarked concepts.' : 'Explore the first six upcoming projects.'}</p>
+        <p ref={resultsCount} className="results-count" role="status" tabIndex={-1}>{projects.length} {projects.length === 1 ? 'project' : 'projects'}</p>
       </div>
       <div className="gallery-controls" id="categories" tabIndex={-1}>
         <div className="categories" role="group" aria-label="Filter by category">
@@ -41,11 +44,13 @@ export function ProjectGallery({ projects, category, onCategoryChange, sort, onS
           <ChevronDown size={14} aria-hidden="true" />
         </label>
       </div>
-      <p className="results-count" role="status">{projects.length} {projects.length === 1 ? 'project' : 'projects'}</p>
       {projects.length > 0 ? (
         <div className="project-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} saved={saved.includes(project.id)} onToggle={() => onBookmark(project.id)} />
+            <ProjectCard key={project.id} project={project} saved={saved.includes(project.id)} onToggle={() => {
+              if (savedOnly) resultsCount.current?.focus({ preventScroll: true })
+              onBookmark(project.id)
+            }} />
           ))}
         </div>
       ) : (
