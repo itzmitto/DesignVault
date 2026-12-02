@@ -58,7 +58,10 @@ export function ProjectGallery({ projects, category, onCategoryChange, sort, onS
           {savedOnly && !hasFilters ? <Bookmark size={24} aria-hidden="true" /> : <Search size={24} aria-hidden="true" />}
           <h3>{savedOnly && !hasFilters ? 'No saved projects yet' : 'No matching projects'}</h3>
           <p>{savedOnly && !hasFilters ? 'Bookmark a project to find it here later.' : 'Try a different search or category.'}</p>
-          {hasFilters ? <button type="button" onClick={onReset}>Clear filters</button> : <a href="#explore">Explore projects</a>}
+          {hasFilters ? <button type="button" onClick={() => {
+            resultsCount.current?.focus()
+            onReset()
+          }}>Clear filters</button> : <a href="#explore">Explore projects</a>}
         </div>
       )}
     </section>

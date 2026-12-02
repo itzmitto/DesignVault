@@ -81,7 +81,7 @@
 
 .art-repflow { background: #e6603e; color: #261b17; }
 .art-repflow .poster-copy { bottom: 13%; }
-.art-repflow .poster-copy strong { font-size: 14cqw; font-style: italic; letter-spacing: -.095em; }
+.art-repflow .poster-copy strong { font-size: 14cqw; font-style: italic; letter-spacing: -.095em; font-synthesis: style; }
 .art-repflow .poster-copy small { font-weight: 600; }
 
 .art-repflow i {

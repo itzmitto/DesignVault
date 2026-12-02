@@ -1,7 +1,7 @@
 import { Bookmark } from 'lucide-react'
 import type { Project } from '../../data/projects'
 
-const compositions: Record<string, { headline: string; caption: string; detail: string }> = {
+const compositions: Partial<Record<string, { headline: string; caption: string; detail: string }>> = {
   keystream: { headline: 'Keystream', caption: 'Productivity software', detail: 'Find your flow.' },
   repflow: { headline: 'REPFLOW', caption: 'Strength & conditioning', detail: 'Make it count.' },
   arcline: { headline: 'Arcline', caption: 'Architecture studio', detail: 'Studies in form.' },
@@ -24,9 +24,9 @@ export function ProjectCard({ project, saved, onToggle }: { project: Project; sa
         <div className="poster" aria-hidden="true">
           <div className="poster-shape"><i /><i /><i /><i /><i /></div>
           <div className="poster-copy">
-            <span>{composition.caption}</span>
-            <strong>{composition.headline}</strong>
-            <small>{composition.detail}</small>
+            <span>{composition?.caption ?? discipline}</span>
+            <strong>{composition?.headline ?? name}</strong>
+            {composition && <small>{composition.detail}</small>}
           </div>
         </div>
       </div>

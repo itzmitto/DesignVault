@@ -70,6 +70,7 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 1.73;
+  background-color: var(--color-quiet);
   container-type: inline-size;
 }
 
@@ -173,10 +174,11 @@
   .categories {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin: -4px;
-    padding: 4px;
+    margin: -6px;
+    padding: 6px;
+    scroll-padding-inline: 6px;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-field-border) transparent;
+    scrollbar-color: color-mix(in srgb, var(--color-field-border) 60%, var(--color-line)) transparent;
   }
 }
 
