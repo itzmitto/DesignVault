@@ -218,6 +218,7 @@
 @media (max-width: 47.99rem) {
   .header-layout { min-height: 4rem; grid-template-columns: 1fr auto; }
   .menu-button { display: inline-grid; }
+  .hero h1 em { font-size: .925em; }
 
   .primary-nav {
     position: absolute;

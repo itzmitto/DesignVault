@@ -167,13 +167,17 @@
   .project-card:hover .poster-shape { transform: scale(1.05); }
 }
 
-@media (max-width: 69rem) {
-  .gallery-controls { align-items: flex-start; }
-}
-
-@media (max-width: 48rem) {
+@media (max-width: 64rem) {
   .gallery-controls { flex-direction: column; align-items: stretch; gap: .65rem; }
   .sort-control { align-self: flex-end; }
+  .categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -4px;
+    padding: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-field-border) transparent;
+  }
 }
 
 @media (pointer: coarse) {
