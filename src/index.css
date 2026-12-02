@@ -19,14 +19,14 @@
   --color-accent: #244fd2;
   --color-accent-soft: #edf2ff;
   --color-quiet: #edf0f4;
-  --radius-control: .5rem;
+  --radius-control: 0.5rem;
 }
 
 :root {
   --layout-width: 88rem;
   --header-height: 5.5rem;
   --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
-  --ease-out: cubic-bezier(.2, .75, .3, 1);
+  --ease-out: cubic-bezier(0.2, 0.75, 0.3, 1);
   --shadow-input: 0 2px 4px #18283f08, 0 8px 22px #18283f0d;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -48,10 +48,21 @@
   color-scheme: dark;
 }
 
-body { min-width: 18rem; }
-button, select { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-::selection { color: var(--color-ink); background: var(--color-accent-soft); }
+body {
+  min-width: 18rem;
+}
+button,
+select {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+::selection {
+  color: var(--color-ink);
+  background: var(--color-accent-soft);
+}
 
 .shell {
   width: min(var(--layout-width), 100% - var(--gutter) * 2);
@@ -61,24 +72,34 @@ button, select { cursor: pointer; }
 .skip-link {
   position: fixed;
   z-index: 20;
-  top: .75rem;
-  left: .75rem;
-  padding: .65rem 1rem;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.65rem 1rem;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   transform: translateY(-160%);
 }
 
-.skip-link:focus { transform: none; }
+.skip-link:focus {
+  transform: none;
+}
 
 @media (max-width: 56rem) {
-  :root { --header-height: 4rem; }
+  :root {
+    --header-height: 4rem;
+  }
 }
 
 @media (max-width: 36rem) {
-  :root { --gutter: 1rem; }
+  :root {
+    --gutter: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0s !important; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }
