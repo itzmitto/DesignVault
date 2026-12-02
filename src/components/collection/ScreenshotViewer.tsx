@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Copy, Download, ZoomIn, ZoomOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { CollectionScreen } from '../../data/collections/stratum'
+import type { CollectionScreen } from '../../data/collections/types'
 import { copyImage } from '../agent/files'
 import { Modal } from './Modal'
 

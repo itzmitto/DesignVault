@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, Copy, Download, FileArchive } from 'lucide-react'
-import type { CollectionInfo } from '../../data/collections/stratum'
+import type { CollectionInfo } from '../../data/collections/types'
 import { Modal } from '../collection/Modal'
 import { copyImage, downloadArchive, downloadBlob } from './files'
 import { compilePrompt, stacks } from './prompt'

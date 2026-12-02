@@ -16,7 +16,10 @@ export function DashboardHeading({ label, title, caption, action }: { label: str
 export function ProjectsView({ projects, create }: { projects: Project[]; create: (type: CreateMode) => void }) {
   return <>
     <DashboardHeading label="BUILD & RELEASE" title="Projects" caption="Create applications and inspect the release history of your local workspace."
-      action={<button className="st-button st-primary" type="button" onClick={() => create('project')}><Plus size={16} /> New project</button>} />
+      action={<div className="st-actions">
+        {projects.length > 0 && <button className="st-button st-secondary" type="button" onClick={() => create('import')}>Import demo project</button>}
+        <button className="st-button st-primary" type="button" onClick={() => create('project')}><Plus size={16} /> New project</button>
+      </div>} />
     <div className="st-project-overview">
       <div className="st-console-sidecards">
         <article className="st-console-panel"><div className="st-panel-head"><h2>Workspace usage</h2><Badge>LOCAL</Badge></div><div className="st-metric-row"><span>Projects</span><strong>{projects.length}</strong></div><div className="st-metric-row"><span>Simulated deploys</span><strong>{projects.length * 2}</strong></div></article>

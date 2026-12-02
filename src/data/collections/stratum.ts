@@ -1,6 +1,7 @@
 import { StratumMark, stratumPath } from '../../projects/stratum/components/Brand'
 import type { PublishedProject } from '../projects'
 import { captureSizes, marketingSections } from './stratum-captures'
+import type { Capture, CollectionInfo, CollectionScreen, ScreenGroup } from './types'
 
 export const stratumAssetRoot = '/projects/stratum'
 export const stratumGuide = stratumAssetRoot + '/design/DESIGN.md'
@@ -23,10 +24,6 @@ export const stratumProject = {
     layers: [screenshotUrl('projects.webp'), screenshotUrl('pricing.webp')],
   },
 } satisfies PublishedProject
-
-export type ScreenGroup = 'marketing' | 'product' | 'flow'
-export type Capture = { name: string; file: string; width: number; height: number; src: string }
-export type CollectionScreen = { id: string; title: string; description: string; group: ScreenGroup; route: string; previews: Capture[]; components: string; interaction: string }
 
 function capture(file: string, name: string): Capture {
   const [width, height] = captureSizes[file]
@@ -61,11 +58,4 @@ export const stratumCollection = {
   screens: stratumScreens,
   guideUrl: stratumGuide,
   tokens: 'Geist and Geist Mono, #fafafa canvas, #ffffff surfaces, #171717 ink, #ebebeb hairlines, and #0072f5 interactive accent.',
-}
-
-export type CollectionInfo = {
-  project: PublishedProject
-  screens: readonly CollectionScreen[]
-  guideUrl: string
-  tokens: string
-}
+} satisfies CollectionInfo

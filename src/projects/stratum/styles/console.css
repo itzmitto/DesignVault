@@ -87,10 +87,10 @@
   .st-console-return { grid-column: 1 / -1; padding: 0; }
   .st-console-return a { min-height: 1.9rem; font-size: .75rem; padding: .3rem 0 0; }
   .st-console-toolbar { gap: .5rem; padding-inline: 1rem; }
-  .st-console-scope { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
+  .st-console-scope { display: grid; flex: 1; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
   .st-console-toolbar input { padding-left: .5rem; }
   .st-console-search > svg { display: none; }
-  .st-console-account { gap: .35rem; }
+  .st-console-account { flex: none; gap: .35rem; }
   .st-console-content { padding-inline: 1rem; }
   .st-project-overview { grid-template-columns: minmax(0,1fr); }
   .st-project-list { grid-row: 1; }

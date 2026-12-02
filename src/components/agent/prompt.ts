@@ -1,4 +1,4 @@
-import type { CollectionInfo, CollectionScreen } from '../../data/collections/stratum'
+import type { CollectionInfo, CollectionScreen } from '../../data/collections/types'
 
 export const stacks = [
   'My project’s existing stack',

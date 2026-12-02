@@ -1,4 +1,4 @@
-import type { CollectionInfo, CollectionScreen } from '../../data/collections/stratum'
+import type { CollectionInfo, CollectionScreen } from '../../data/collections/types'
 
 export function downloadBlob(blob: Blob, name: string) {
   const href = URL.createObjectURL(blob)

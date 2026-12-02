@@ -79,6 +79,7 @@
 .reserved-card { padding-bottom: var(--project-info-space); }
 
 .project-card {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -96,21 +97,13 @@
 
 .card-preview img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
-.project-number, .bookmark-button {
+.bookmark-button {
   position: absolute;
   z-index: 1;
   top: .7rem;
   display: grid;
   place-items: center;
   border-radius: .35rem;
-}
-
-.project-number {
-  left: .7rem;
-  padding: .34rem .45rem;
-  background: #171c24df;
-  color: #fff;
-  font: .6875rem/1 var(--font-mono);
 }
 
 .bookmark-button {
@@ -147,18 +140,6 @@
   line-height: 1.5;
 }
 
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .3rem .75rem;
-  padding-top: .7rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-muted);
-  font-size: .8125rem;
-}
-
 @media (hover: hover) {
   .project-card .card-preview { transition: box-shadow .22s var(--ease-out); }
   .project-card:hover .card-preview { box-shadow: var(--shadow-input); }
@@ -177,7 +158,6 @@
   .bookmark-button { min-width: 2.75rem; }
 }
 
-.project-card { position: relative; }
 .project-card-link { display: block; min-width: 0; border-radius: var(--preview-radius); }
 .project-card-link:hover h3 { color: var(--color-accent); }
 .project-card .bookmark-button { z-index: 3; }
