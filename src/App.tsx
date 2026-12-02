@@ -89,6 +89,7 @@ function App() {
         <ProjectGallery projects={matchingProjects} title={savedOnly ? 'Saved projects' : topic ?? 'The collection'}
           category={category} onCategoryChange={setCategory}
           sort={sort} onSortChange={setSort} saved={saved} savedOnly={savedOnly}
+          showReservedSlots={!savedOnly && !topic && category === 'All Projects' && !query.trim()}
           onBookmark={(id) => setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])} />
       </main>
       <Footer theme={theme} onThemeChange={() => setTheme(theme === 'light' ? 'dark' : 'light')} />

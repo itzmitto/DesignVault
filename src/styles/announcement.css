@@ -126,7 +126,7 @@
 }
 
 @media (max-width: 36rem) {
-  .announcement { gap: .3125rem; padding-inline: .45rem; font-size: .75rem; }
+  .announcement { gap: .3125rem; padding-inline: .45rem; font-size: .75rem; letter-spacing: -.02em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

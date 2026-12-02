@@ -1,21 +1,14 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Plex Sans";
-  src: url("./assets/fonts/IBMPlexSans-Regular-Latin1.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plex Sans";
-  src: url("./assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2") format("woff2");
-  font-weight: 600 700;
+  font-family: "DM Sans";
+  src: url("./assets/fonts/DMSans-Variable-Latin.woff2") format("woff2");
+  font-weight: 100 1000;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Plex Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: ui-monospace, Consolas, monospace;
   --color-paper: #f7f8fa;
   --color-surface: #fff;
@@ -27,7 +20,6 @@
   --color-accent-soft: #edf2ff;
   --color-quiet: #edf0f4;
   --radius-control: .5rem;
-  --radius-card: .8125rem;
 }
 
 :root {
@@ -57,7 +49,6 @@
 }
 
 body { min-width: 18rem; }
-#main { min-height: calc(100svh - var(--header-height)); }
 button, select { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 ::selection { color: var(--color-ink); background: var(--color-accent-soft); }

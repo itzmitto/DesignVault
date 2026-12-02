@@ -41,6 +41,7 @@
   gap: .375rem;
   color: var(--color-muted);
   font-size: .875rem;
+  line-height: normal;
   white-space: nowrap;
   transition: color .18s;
 }
@@ -67,7 +68,7 @@
 .header-actions { justify-self: end; gap: .7rem; }
 .brand-statement {
   color: var(--color-muted);
-  font: .6875rem/1.35 var(--font-mono);
+  font: .6875rem/1.35 var(--font-sans);
   letter-spacing: .13em;
   text-transform: uppercase;
   text-align: right;
@@ -95,8 +96,8 @@
 
 .hero h1 {
   margin-top: 2.5rem;
-  font: 600 3.125rem/1.08 var(--font-sans);
-  letter-spacing: -.052em;
+  font: 600 3.125rem/1.06 var(--font-sans);
+  letter-spacing: -.042em;
   text-wrap: balance;
 }
 
@@ -104,7 +105,7 @@
   max-width: 32rem;
   margin: 1.9375rem auto 0;
   color: var(--color-muted);
-  font-size: 1.0625rem;
+  font-size: 1.03125rem;
   line-height: 1.5;
   text-wrap: balance;
 }
@@ -137,6 +138,8 @@
   min-height: 2.75rem;
   flex: 1;
   color: var(--color-ink);
+  font-size: 1.03125rem;
+  line-height: normal;
   outline: none;
 }
 
@@ -148,7 +151,7 @@
   border: 1px solid var(--color-line);
   border-radius: .32rem;
   background: var(--color-quiet);
-  font: .6875rem var(--font-mono);
+  font: 500 .75rem var(--font-sans);
   white-space: nowrap;
 }
 
@@ -244,7 +247,7 @@
   .wordmark img { width: 1.625rem; height: auto; }
   .brand-statement { max-width: 7rem; font-size: .5625rem; letter-spacing: .08em; }
   .hero { padding-top: 3.4375rem; }
-  .hero h1 { max-width: 19rem; font-size: 2.375rem; }
+  .hero h1 { max-width: 19rem; font-size: 2.375rem; letter-spacing: -.0395em; }
   .hero-description { font-size: .96875rem; }
   .project-search { min-height: 3.375rem; gap: .65rem; padding-block: .25rem; padding-left: 1rem; }
 }
